@@ -1,0 +1,19 @@
+{
+    "scripts": {
+        "start": "uvicorn app.main:app --reload",
+
+        "save": "pip freeze > requirements.txt",
+
+        "makemigrations": "alembic revision --autogenerate -m",
+
+        "migrate": "alembic upgrade head",
+
+        "rollback": "alembic downgrade -1",
+
+        "history": "alembic history",
+
+        "current": "alembic current",
+
+        "heads": "alembic heads"
+    }
+}
