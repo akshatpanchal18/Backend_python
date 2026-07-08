@@ -1,7 +1,7 @@
 from fastapi import Depends
 from sqlalchemy.orm import Session
 from app.util.responses import ApiResponse
-from app.schema.user import GetStartedRequest
+from app.schema.user import GetStartedRequest,VerifyOTPRequest
 from app.repository.user import UserRepository
 from app.service.otp_service import OTPService
 from app.service.redis_service import RedisService
@@ -31,3 +31,30 @@ class UserService:
         return ApiResponse.success(
             message="OTP sent successfully."
         )
+    
+    @staticmethod
+    async def verify_otp(
+    db: Session,
+    payload: VerifyOTPRequest
+    ):
+        stored_otp = RedisService.get_otp(payload.email)
+
+        if stored_otp is None:
+            return ApiResponse.error(
+            message="OTP expired or not found."
+        )
+
+        if str(payload.otp) != stored_otp:
+            return ApiResponse.error(
+            message="Invalid OTP."
+        )
+
+        RedisService.delete_otp(payload.email)
+
+        # Continue login/signup logic
+
+        return ApiResponse.success(
+        message="OTP verified successfully."
+        )
+
+        
