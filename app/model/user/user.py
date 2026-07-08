@@ -45,16 +45,10 @@ class User(Base):
     nullable=False,
     )
 
-    password:Mapped[str]=mapped_column(
-        String(255),
-        nullable=True
-    )
-
     # Status
-    is_verified: Mapped[bool] = mapped_column(
+    is_profile_completed: Mapped[bool] = mapped_column(
         Boolean,
-        default=False,
-        nullable=False
+        default=False
     )
     is_email_verified: Mapped[bool] = mapped_column(
         Boolean,
@@ -97,7 +91,7 @@ class User(Base):
         back_populates="user",
         cascade="all, delete-orphan"
     )
-    address = relationship(
+    addresses = relationship(
         "Address",
         back_populates="user",
         cascade="all, delete-orphan"

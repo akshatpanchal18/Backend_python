@@ -14,6 +14,14 @@
 
         "current": "alembic current",
 
-        "heads": "alembic heads"
+        "heads": "alembic heads",
+
+        "redis:start": "docker compose up -d redis",
+
+        "redis:stop": "docker compose stop redis",
+
+        "redis:down": "docker compose down",
+
+        "redis:logs": "docker compose logs -f redis"
     }
 }

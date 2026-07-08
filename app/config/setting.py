@@ -7,6 +7,7 @@ class Settings(BaseSettings):
 
     REFRESH_TOKEN_SECRET:str
     REFRESH_TOKEN_EXPIRE_DAYS:int
+    REDIS_URL:str
 
     ALGO:str="HS256"
 
